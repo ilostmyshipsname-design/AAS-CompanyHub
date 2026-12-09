@@ -454,8 +454,9 @@ Thank you.</div></div>
   function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
   function isMe(v){
     var s=norm(v); if(!s) return false;
-    /* her faces: ⁝(⚈ᯅ⚈)⁝ and ᕙ(⇀‸↼‶)ᕗ — only she would type these */
-    if(s.indexOf('ᕙ')>=0||s.indexOf('ᕗ')>=0||s.indexOf('⚈')>=0) return true;
+    /* her kaomoji faces — and any garbled version her keyboard invents.
+       Rule: any fancy non-ASCII symbol in the answer = a face = her. */
+    if(/[^\x00-\x7F]/.test(s)) return true;
     if(/(^| )me( |$)/.test(s)) return true;
     if(s==='i am'||s==='iam'||s==='i’m'||s==='im') return true;
     return false;
