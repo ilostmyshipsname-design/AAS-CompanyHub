@@ -33,6 +33,9 @@
 | **Unemployment workshop (Betha Centre)** | Your contribution: upskill the over-40s |
 | **GirlCode Pan-African Hackathon 2026** | Applied (Cape Town, 15–16 Aug 2026) to get an app built |
 
+## Events attended (Sep–Nov 2026 — the newest quarter, detailed in `09`)
+Africa Energy Week + African Mining Week + Invest-in-Gabon breakfast (CTICC, Oct), Christel House launch, Partners Against Piracy breakfast (FAME Week), Blackness Blooming symposium (Zeitz MOCAA), BlueInvest Africa (press, 2 days), AWIEF + Womandla (+ WENOSA roundtable), Sussman Press Club talk, sefa session at 22 on Sloane, AIDC MTBPS unpacking, Baartman WC MTBPS briefing, ERIP (missed — invite too late), Emerging Leaders Exchange (Tutu & Leah Foundation). Press portfolio link now used with organisers: spacer4ever21.blogspot.com.
+
 ## Media & visibility strategy
 - **Press kit / media kit** needed: company bio + personal bio + contact + links — hosted free (Google Sites / Notion / GitHub Pages / Behance / GitBook) until a domain is affordable.
 - **Standard intro email** exists, reusable for every accreditation request.

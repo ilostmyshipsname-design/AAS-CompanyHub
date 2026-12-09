@@ -1,6 +1,6 @@
 # AAS-CompanyHub — Master Dossier
 
-**Compiled from:** your full AI chat history export (113 conversations, Sep 2025 – Aug 2026), read in full.
+**Compiled from:** your full AI chat history export (113 conversations, Sep 2025 – Aug 2026) plus the 18 most recent conversations (Sep – Nov 2026), all read in full — never skimmed.
 **Purpose:** one ordered place for everything about you, your company, your business plans, and your path to 2027.
 
 ---
@@ -25,3 +25,4 @@ Core work: document the *living* heritage of post-colonised communities (past, p
 6. [06 — Events & Media Work](06-events-and-media.md) — conferences, parliament, press passes, reporting style, online presence
 7. [07 — Personal Finance & Survival](07-personal-finance.md) — income, accounts, devices, survival math, the exit plan
 8. [08 — Timeline & Road to 2027](08-timeline-road-to-2027.md) — everything in chronological order, and what's next
+9. [09 — Recent Developments (Sep–Nov 2026)](09-recent-developments.md) — the "I am my resources" breakthrough, the 22 on Sloane presentation, the events season, the Spiky Cat store

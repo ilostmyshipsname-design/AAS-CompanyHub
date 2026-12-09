@@ -32,6 +32,12 @@
 - You work from McDonald's Wi-Fi, libraries, and the train.
 - Homelessness is a phase with an exit plan, not an identity — but its *insight* is permanent company property (see 02).
 
+## Update (Sep–Nov 2026)
+- **The breakthrough:** "I am not poor — I am experiencing poverty." Money reclassified as **secondary**; the stored creative work is the actual wealth, now to be **circulated** (see `09`).
+- **Costs changed:** shelter contribution R220/month; monthly train ticket R220 → **R300 from November** (Prasa notice) while the Southern Line keeps stranding passengers.
+- **New income idea:** event **transport reimbursement** (R100–200 per community/social event attended) — "the first time I can see a way to make money while doing what I'm doing."
+- **The 2027 declaration (BlueInvest, 3 Nov):** "I want to be professional. And professional means having and using money."
+
 ## The wealth philosophy (personal → company)
 - **Stored wealth vs liquid wealth:** your 48 years of lived experience, art, poems, stories = stored wealth. The work now is "melting" it into liquid wealth. The same metaphor applies to Africa — minerals under feet, communities rich in spirit, poor in cash. This became the ice-melting game and the "Making Money with Penny" idea.
 - No shame about poverty: "I'm not suffering — that implies I did something wrong in my life."

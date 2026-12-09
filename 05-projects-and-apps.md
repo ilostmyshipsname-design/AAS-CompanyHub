@@ -11,6 +11,7 @@ You're not a coder — you direct AI to build, then run the HTML in Chrome on yo
 
 ## Designed / planned
 - **Company apps (3–4):** private master app, employee app, public business-plan app, possible industry membership app (see 02).
+- **Spiky Cat Creature Store (new, Nov 2026):** an entire IP world around one creature — the **"ber-pan-hedge"** (jaguar × bear × hedgehog; adult: jaguar body/tail, bear paws, spines that rise, vibrate and shoot when agitated, colour shifts with environment; baby: "totally doppy"). Toys, films (documentary/realistic/cartoon/anime), games. The first project framed as a *store* — an income strand, not heritage work.
 - **Ice-melting game (Godot):** land on an icy planet, melt ice with your gloves, sculpt it — a "spirit work" game about turning stored wealth into liquid wealth; things re-freeze if you stop. Tied to your 48-years-of-stored-wealth philosophy.
 - **Cape Town hidden-objects game:** a Cape Town–themed hidden-object game (there isn't one), featuring locals' places not just tourist spots (train station, Nelson Mandela statue…), teaching as you play, using the triangle language.
 - **Space adventure game (Godot):** solo-ship space exploration, blend of Evochron Mobile / Space Corsair; you can be a spacer who lets the computer fly.
@@ -22,7 +23,7 @@ You're not a coder — you direct AI to build, then run the HTML in Chrome on yo
 
 ## Tooling reality (what you actually build with)
 - Vivo V25 phone + Xiaomi 11" Redmi tablet (4GB+4GB RAM) + old 8" Lenovo tablet; Dell Latitude laptop stored at your brother's.
-- DeepSeek / Qwen as your main build AIs; HTML rendered in Chrome; Markor for markdown; offline-first everything; F-Droid; local/offline AI models explored (small GGUF models that fit 4–8GB RAM).
+- DeepSeek (Android app) as the daily driver; Qwen tried and abandoned ("it changed my information"); hunting for a genuinely free, unlimited assistant; HTML rendered in Chrome; Markor for markdown; offline-first everything; F-Droid; local/offline AI models explored (small GGUF models that fit 4–8GB RAM).
 - You are deliberately **not** learning to code deeply — "AI does the coding for me" — but GirlCode hackathons interest you for getting real apps built.
 
 *(Dated detail dropped: long app-by-app hunts for CSV editors, music players, blogging apps, emulators, etc. — those were tool research, done and superseded.)*
