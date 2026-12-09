@@ -19,6 +19,14 @@
   main{max-width:560px;margin:0 auto;padding:10px 14px 60px}
   .big{display:block;width:100%;margin:10px 0;padding:18px 16px;border:none;border-radius:18px;
     font-size:18px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 3px 10px rgba(255,93,143,.25)}
+  .moodwrap{background:var(--panel);border-radius:18px;padding:14px 12px;margin:12px 0;box-shadow:0 2px 8px rgba(61,44,63,.07)}
+  .moodwrap .q{font-weight:800;text-align:center;margin-bottom:10px;font-size:16.5px}
+  .moods{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+  .moods::-webkit-scrollbar{display:none}
+  .mood{flex:0 0 auto;width:74px;padding:10px 4px;border:none;border-radius:14px;background:var(--bg);
+    cursor:pointer;text-align:center}
+  .mood .f{font-size:30px;line-height:1}
+  .mood .l{font-size:11.5px;color:var(--dim);margin-top:4px;font-weight:700}
   .big.c1{background:linear-gradient(135deg,var(--coral),var(--rose))}
   .big.c2{background:linear-gradient(135deg,var(--sun),var(--peach));color:#5c3a1e;box-shadow:0 3px 10px rgba(255,184,140,.35)}
   .big.c3{background:linear-gradient(135deg,var(--mint),#5db8a5)}
@@ -50,7 +58,23 @@
 </header>
 <main>
 
-  <button class="big c1" id="cheerBtn">Cheer me on! 📣</button>
+  <div class="moodwrap">
+    <div class="q">How are you feeling today? Tap a face 👇</div>
+    <div class="moods">
+      <button class="mood" data-m="happy"><div class="f">(⁠◕⁠ᴗ⁠◕⁠✿⁠)</div><div class="l">Happy</div></button>
+      <button class="mood" data-m="okay"><div class="f">(⁠｡⁠•̀⁠ᴗ⁠-⁠)⁠✧</div><div class="l">Okay-ish</div></button>
+      <button class="mood" data-m="tired"><div class="f">(⁠-⁠_⁠-⁠)⁠z⁠z</div><div class="l">Tired</div></button>
+      <button class="mood" data-m="sad"><div class="f">(⁠ಥ⁠﹏⁠ಥ⁠)</div><div class="l">Sad</div></button>
+      <button class="mood" data-m="angry"><div class="f">(⁠>⁠д⁠<⁠)</div><div class="l">Angry</div></button>
+      <button class="mood" data-m="anxious"><div class="f">(⁠；⁠´⁠Д⁠`⁠)</div><div class="l">Anxious</div></button>
+      <button class="mood" data-m="lonely"><div class="f">(⁠-⁠_⁠-⁠)⁠…</div><div class="l">Lonely</div></button>
+      <button class="mood" data-m="blank"><div class="f">(⁠?⁠_⁠?⁠)</div><div class="l">Don't know</div></button>
+    </div>
+    <div class="sub">whatever you tap, something kind comes back</div>
+  </div>
+
+  <div id="cheerBox" class="card hidden"><div class="cheer" id="cheerText"></div><div class="sub">tap your face again for another one</div></div>
+
   <button class="big c2" id="winBtn">I did a thing! 🎉</button>
   <button class="big c3" id="checkBtn">Just checking in 🌱</button>
   <button class="big c4" id="sendBtn">Send a cheer to someone 💞</button>
@@ -106,6 +130,49 @@ from Awkward Alien Studios — Rooting Spirit: Community for Communication</foot
     ['(⁠✯⁠◡⁠✯⁠)','One step. That is all today needs. And you can do one step.']
   ];
 
+  var MOODS={
+    happy:[
+      ['(⁠✯⁠◡⁠✯⁠)','Happy looks GOOD on you. Bottle this feeling — it is proof of what you are.'],
+      ['٩⁠(⁠◕⁠‿⁠◕⁠)⁠۶','Yes! Joy is your natural state fighting back. Let it win today!'],
+      ['(⁠◍⁠•⁠ᴗ⁠•⁠◍⁠)⁠❤','Save this moment in your heart. On hard days, remember: you are THIS too.']
+    ],
+    okay:[
+      ['(⁠｡⁠•̀⁠ᴗ⁠-⁠)⁠✧','Okay-ish is a powerful place. It is where steady people live. Keep going.'],
+      ['(⁠•̀⁠ᴗ⁠-⁠)⁠✧','You do not have to feel amazing to be doing amazing. Look at you — still here, still trying.'],
+      ['(⁠´⁠▽⁠`⁠)⁠ﾉ','An okay day built by you beats a perfect day nobody gave you. Well done.']
+    ],
+    tired:[
+      ['(⁠っ⁠˘⁠◡⁠˘⁠)⁠っ','You are tired because you have been carrying so much. Put it down a while. Rest is not quitting.'],
+      ['(⁠-⁠_⁠-⁠)⁠z⁠z','Even the mightiest ships dock sometimes. Rest, amazing being. You will sail again.'],
+      ['(⁠´⁠。⁠_⁠。⁠)⁠','Tired is not weak. Tired is proof of effort. Be gentle with yourself tonight.']
+    ],
+    sad:[
+      ['(⁠っ⁠.⁠◡⁠.⁠)⁠っ','I am sorry it hurts today. Sadness is love with nowhere to go — be soft with yourself.'],
+      ['(⁠｡⁠•́⁠︿⁠•̀⁠｡⁠)','You do not have to cheer up on command. Feel it, and know somebody is on your side.'],
+      ['(⁠つ⁠✧⁠ω⁠✧⁠)⁠つ','One small kind thing for yourself today. A cup of tea. A window. That is enough.']
+    ],
+    angry:[
+      ['(⁠>⁠д⁠<⁠)⁠ﾉ','Anger means you know something was not right. That knowing is power. Aim it gently.'],
+      ['(⁠ﾉ⁠ಥ⁠д⁠ಥ⁠)⁠ﾉ','You are allowed to be furious. Just do not let it turn on YOU. You are not the fault.'],
+      ['(⁠^⁠O⁠^⁠)⁠ノ','Breathe it out, amazing being. The fire that defends you should not be the fire that burns you.']
+    ],
+    anxious:[
+      ['(⁠っ⁠-⁠‸⁠-⁠)⁠っ','Breathe with me: in for 4… hold for 4… out for 6. Again. You are safe in this second.'],
+      ['(⁠´⁠;⁠ω⁠;⁠`⁠)','You do not have to solve everything today. Just this next small thing. I promise that is enough.'],
+      ['(⁠・⁠_⁠・⁠;)','Worry is your mind trying to protect you. Thank it, and let it rest. You have got this moment.']
+    ],
+    lonely:[
+      ['(⁠っ⁠˘⁠ω⁠˘⁠ς⁠ )','You are not as alone as it feels. This little app was made by someone who knows — and she is on your side.'],
+      ['(⁠っ⁠.⁠❛⁠ 눈 ⁠❛⁠.⁠)⁠っ','Lonely is a feeling, not a fact. Somewhere, someone is glad you exist. Let today be proof.'],
+      ['(⁠つ⁠﹏⁠つ⁠)','Send a cheer to someone below — reaching out is the bravest kind of strong. Or just stay here. We are fine, you and I.']
+    ],
+    blank:[
+      ['(⁠?⁠_⁠?⁠)','Not knowing how you feel is a feeling too — and it is allowed. No need to name it to be helped.'],
+      ['(⁠-⁠_⁠-⁠)⁠,…','Numb days are rest days for the heart. Nothing is wrong with you. Be patient, amazing being.'],
+      ['(⁠´⁠-⁠ω⁠-⁠`⁠)','You opened this app. That was enough. That was you taking care of you. Well done.']
+    ]
+  };
+
   var CHECKINS=[
     'Glad you came by. You do not need a reason. 🌱',
     'However you are feeling right now — it is allowed. All of it.',
@@ -144,10 +211,13 @@ from Awkward Alien Studios — Rooting Spirit: Community for Communication</foot
     }
   }
 
-  document.getElementById('cheerBtn').addEventListener('click', function(){
-    var c=pick(CHEERS);
-    document.getElementById('cheerText').innerHTML='<span class="face">'+c[0]+'</span>'+c[1];
-    show('cheerBox');
+  document.querySelectorAll('.mood').forEach(function(b){
+    b.addEventListener('click', function(){
+      var m=MOODS[b.dataset.m], c=pick(m);
+      document.getElementById('cheerText').innerHTML='<span class="face">'+c[0]+'</span>'+c[1];
+      show('cheerBox');
+      if(b.dataset.m==='happy') confetti();
+    });
   });
 
   document.getElementById('winBtn').addEventListener('click', function(){
