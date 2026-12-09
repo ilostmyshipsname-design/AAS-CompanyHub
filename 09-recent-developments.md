@@ -147,3 +147,11 @@ Her app for people who have no support — "not everyone has support in their li
 ### C. How her apps reach her tablet
 
 The reality learned this month: GitHub Pages links (like her other tools use) are **public to the whole world** — fine for the cheer app, which holds nothing private, but never for the private hub, which holds her money and personal details. The hub stays in the private repo until it's copied onto her tablet once — after that it works offline forever.
+
+### D. Repo cleanup (9 Dec 2026)
+
+She deleted her two older repos, leaving **AAS-CompanyHub as her only repo**:
+- **svg-offline-logo-generator** — deleted (was: old logo/drawing tool files, the old app's HANDOFF record ~222KB, and the GitHub Pages site that hosted the cheer app link — the link died with it; the cheer app source is safe here in `cheer/`).
+- **Z33-Space** — deleted. It held her **VR drawing/design app** (`studio-new.html`, offline one-file, 2D/3D/VR on tablet, no headset ever, depth from her hand stroke by stroke) and **HANDOFF.md, the project's rulebook in her own words** ("NO HEADSET, EVER"; depth built into every stroke, given by her hand; pinch = size only; menus light, never black; undo arrows at top; "LEAVE THIS GROUP" instead of ungroup; the tablet itself is the VR).
+- **GitHub holds deleted repos for 90 days** — she was told she can restore Z33-Space at github.com/settings/repositories → Deleted repositories → Restore, any time before ~9 March 2027. If it's restored, the VR app record survives; if not, the app and rulebook are gone for good.
+- Standing agreements from this session: important chat content gets logged to the dossier same-day without her asking (deleting a chat otherwise loses it); she is not a tech person — I do all tech steps, she gets links and yes/no questions only.
