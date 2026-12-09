@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAS Private Hub — Awkward Alien Studios</title>
+<style>
+  :root{
+    --bg:#0e1420; --panel:#172033; --panel2:#1d2842; --line:#2b3a5c;
+    --ink:#e8eefc; --dim:#9fb0d0; --accent:#7fd1c0; --accent2:#e2b86b;
+    --danger:#e27b6b; --ok:#79c98a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:16px; line-height:1.5}
+  #lock{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;z-index:50;padding:24px;text-align:center}
+  #lock .alien{font-size:64px}
+  #lock h1{font-size:22px;margin:8px 0 2px;color:var(--accent)}
+  #lock p{color:var(--dim);margin:0 0 22px;font-size:14px}
+  #lock input{width:200px;padding:12px 14px;font-size:20px;text-align:center;letter-spacing:8px;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+  #lock button{margin-top:14px;padding:12px 26px;font-size:16px;border:none;border-radius:10px;
+    background:var(--accent);color:#06231d;font-weight:700}
+  #lock .err{color:var(--danger);min-height:20px;margin-top:10px;font-size:14px}
+  #lock .reset{margin-top:26px;font-size:12px;color:var(--dim);text-decoration:underline;cursor:pointer}
+
+  header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);
+    padding:10px 14px 6px;z-index:10}
+  header .brand{display:flex;align-items:center;gap:10px}
+  header .alien{font-size:26px}
+  header .t{font-weight:800;color:var(--accent);font-size:17px}
+  header .s{font-size:12px;color:var(--dim)}
+  #search{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font-size:15px}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 10px;background:var(--bg);
+    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--dim);font-size:13.5px;font-weight:600;cursor:pointer}
+  nav button.on{background:var(--accent);color:#06231d;border-color:var(--accent)}
+  main{padding:16px 14px 90px;max-width:860px;margin:0 auto}
+  section{display:none}
+  section.on{display:block}
+  h2{font-size:19px;color:var(--accent2);margin:4px 0 10px}
+  h3{font-size:15.5px;color:var(--accent);margin:18px 0 6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+  .card b{color:var(--accent2)}
+  .kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:14px}
+  .kv .k{color:var(--dim)}
+  ul{margin:6px 0 6px 20px;padding:0}
+  li{margin:5px 0}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+    background:var(--panel2);border:1px solid var(--line);color:var(--dim);margin:2px 4px 2px 0}
+  .tag.ok{color:var(--ok);border-color:var(--ok)}
+  .tag.now{color:var(--accent);border-color:var(--accent)}
+  .tag.warn{color:var(--accent2);border-color:var(--accent2)}
+  .phase{border-left:4px solid var(--accent);padding-left:12px;margin:12px 0}
+  .phase .ph-t{font-weight:800;color:var(--accent)}
+  .phase .ph-d{font-size:13px;color:var(--dim)}
+  .task{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line)}
+  .task:last-child{border-bottom:none}
+  .task input[type=checkbox]{width:21px;height:21px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+  .task span{font-size:14.5px}
+  .task.done span{color:var(--dim);text-decoration:line-through}
+  textarea{width:100%;min-height:110px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;color:var(--ink);padding:10px;font-size:14.5px;font-family:inherit;resize:vertical}
+  .save{margin-top:6px;padding:9px 18px;border:none;border-radius:9px;background:var(--accent);
+    color:#06231d;font-weight:700;font-size:14px}
+  .saved-msg{color:var(--ok);font-size:13px;margin-left:8px;display:none}
+  .email{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;
+    font-size:13.5px;white-space:pre-wrap;color:var(--dim)}
+  .quote{border-left:3px solid var(--accent2);padding:6px 12px;color:var(--dim);font-style:italic;margin:10px 0}
+  .lockbtn{position:fixed;bottom:14px;right:14px;padding:10px 16px;border:none;border-radius:999px;
+    background:var(--panel2);color:var(--dim);border:1px solid var(--line);font-size:13px;z-index:20}
+  mark{background:var(--accent2);color:#241a05;border-radius:3px;padding:0 2px}
+  .hide{display:none !important}
+  footer{color:var(--dim);font-size:11.5px;text-align:center;padding:8px 0 20px}
+</style>
+</head>
+<body>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lock">
+  <div class="alien">👽</div>
+  <h1>AAS Private Hub</h1>
+  <p>Awkward Alien Studios (Pty) Ltd — founder's eyes only</p>
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
+  <button id="pinGo">Unlock</button>
+  <div class="err" id="pinErr"></div>
+  <div class="reset" id="pinReset">Reset PIN (erases your private notes)</div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hide">
+  <header>
+    <div class="brand">
+      <div class="alien">👽</div>
+      <div>
+        <div class="t">AAS Private Hub</div>
+        <div class="s">Rooting Spirit: Community for Communication</div>
+      </div>
+    </div>
+    <input id="search" type="search" placeholder="Search everything…">
+  </header>
+
+  <nav id="nav">
+    <button data-s="dash" class="on">Dashboard</button>
+    <button data-s="plan">The Plan</button>
+    <button data-s="projects">Projects</button>
+    <button data-s="industry">Industry</button>
+    <button data-s="money">Money</button>
+    <button data-s="events">Events Kit</button>
+    <button data-s="creative">Books &amp; IP</button>
+    <button data-s="notes">Private Notes</button>
+  </nav>
+
+  <main>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section id="s-dash" class="on">
+    <h2>Dashboard</h2>
+    <div class="card">
+      <div class="kv">
+        <div class="k">Company</div><div><b>Awkward Alien Studios (Pty) Ltd</b></div>
+        <div class="k">Registered</div><div>17 December 2025 (CIPC)</div>
+        <div class="k">Status</div><div><span class="tag ok">SARS compliant</span><span class="tag ok">B-BBEE L1</span><span class="tag ok">Black woman-owned 100%</span></div>
+        <div class="k">Founder / MD</div><div>Penelope Millward</div>
+        <div class="k">Slogan</div><div>Rooting Spirit: Community for Communication</div>
+        <div class="k">What it is</div><div>For-profit, community-first, project-based heritage media company. Tech-enabled, offline-first.</div>
+        <div class="k">Sector</div><div>Present Intangible Cultural Heritage — Mixed</div>
+        <div class="k">Model</div><div>I identify the projects I want, then find the funding. No services. No client work. One project at a time. No project starts without the money in hand.</div>
+      </div>
+    </div>
+
+    <h3>The rules (my own words)</h3>
+    <div class="card">
+      <ul>
+        <li>I work alone; collaboration only if it's genuinely worth my time.</li>
+        <li>Every cost worked out to the last cent before a project starts.</li>
+        <li>Not in a hurry — nobody is chasing me.</li>
+        <li>My ceiling is a billion rand profit. Know your ceiling, so stop. Don't diversify.</li>
+        <li>People are the opportunity. Every one counts, every one has a face — not a number.</li>
+        <li>Media forms chosen per project: stories, audio, photography, film, VR, AR.</li>
+      </ul>
+    </div>
+
+    <h3>Company birthday</h3>
+    <div class="card">17 December — every year. First one: 17 Dec 2026. 🎂
+      <div class="quote">"One more month and I'll be a year old. Happy birthday to me." — 3 Nov 2026</div>
+    </div>
+
+    <h3>2027 goal</h3>
+    <div class="card"><div class="quote">"I want to be professional. And professional means having and using money."</div>
+      Company visible · industry named · first town done · personal income above the shelter exit line — from my own stored wealth, not the company's.</div>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section id="s-plan">
+    <h2>The Plan</h2>
+    <h3>Five phases</h3>
+    <div class="phase"><div class="ph-t">Phase 1 — Foundation</div><div class="ph-d">Registration, compliance green, industry definition, sector defined, memo drafted, prototype built. ✔ Done (2026).</div></div>
+    <div class="phase"><div class="ph-t">Phase 2 — Seeds &amp; Proof</div><div class="ph-d">Publish stored wealth (poems, books); Southern Line VR as the low-cost proof of concept; presentation given.</div></div>
+    <div class="phase"><div class="ph-t">Phase 3 — Crowdfund</div><div class="ph-d">$12,000 = 12,000 people × 1 unit (3 currencies, 3 trusts). Awareness first, money second.</div></div>
+    <div class="phase"><div class="ph-t">Phase 4 — Small Towns of the Western Cape</div><div class="ph-d">Central Karoo first. Hire local freelancers. Offline database. Leave a branch.</div></div>
+    <div class="phase"><div class="ph-t">Phase 5 — Industry</div><div class="ph-d">The Heritage Media Industry named, registry live, UNESCO as convening body.</div></div>
+
+    <h3>Road to 2027 — tap to tick off</h3>
+    <div class="card" id="planTasks">
+      <label class="task"><input type="checkbox" data-t="p1"><span>Give the 22 on Sloane 6-minute presentation (November huddle)</span></label>
+      <label class="task"><input type="checkbox" data-t="p2"><span>Prepare the $12,000 crowdfunding story + page copy</span></label>
+      <label class="task"><input type="checkbox" data-t="p3"><span>Start circulating stored wealth — sell/publish the creative stock</span></label>
+      <label class="task"><input type="checkbox" data-t="p4"><span>Central Karoo pilot — first town scouted, costs to the last cent</span></label>
+      <label class="task"><input type="checkbox" data-t="p5"><span>Southern Line VR journey — proof of concept</span></label>
+      <label class="task"><input type="checkbox" data-t="p6"><span>Grants calendar checked (Pulitzer, RCDIJ, SASL stipend, film fund, WENOSA)</span></label>
+      <label class="task"><input type="checkbox" data-t="p7"><span>IRP6 filed (due Feb &amp; Aug yearly)</span></label>
+      <label class="task"><input type="checkbox" data-t="p8"><span>CIPC annual return (R100 fee)</span></label>
+      <label class="task"><input type="checkbox" data-t="p9"><span>2027 media lists secured early (AEW 2027!) + government send-out databases</span></label>
+      <label class="task"><input type="checkbox" data-t="p10"><span>Proper company website (heritage &amp; culture one, not marketing)</span></label>
+      <label class="task"><input type="checkbox" data-t="p11"><span>Spiky Cat Creature Store — first products</span></label>
+    </div>
+
+    <h3>Presentation structure (locked)</h3>
+    <div class="card">
+      <ul>
+        <li><b>Intro:</b> name, founder &amp; MD of a heritage media company</li>
+        <li><b>On screen:</b> company name → photos of the journey since 2024</li>
+        <li><b>Black screen → "We are all pioneers."</b> AI showed us our patterns; will we keep building on sand?</li>
+        <li><b>The shared challenges</b> of small businesses — what connects everyone in the room</li>
+        <li><b>Community → Communication → Rooting → Spirit</b></li>
+        <li><b>Close:</b> the future vision — "you are not alone, you never were. We are one. We are family. We are community."</li>
+      </ul>
+      <div class="tag">6 minutes</div><div class="tag">Interactive</div><div class="tag">Never a pitch</div><div class="tag">Minimal slides</div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="s-projects">
+    <h2>Projects</h2>
+    <h3>Flagships</h3>
+    <div class="card"><b>A — Small Towns of the Western Cape (STWC)</b><br>
+      Turn small towns into documented communities. Central Karoo municipality district first, then the next district. Also on the list: Kokstad (Mom's hometown — there's a historical thing there to look into).</div>
+    <div class="card"><b>B — Southern Line VR</b><br>
+      The Cape Town Southern train line, city to Simons Town, in VR. Photogenic, low cost. "…if the sand doesn't blow on the line." Translink note: fare went R220 → R300 in Nov 2026; the line keeps stranding people — that's part of the story.</div>
+
+    <h3>Apps &amp; games</h3>
+    <div class="card">
+      <ul>
+        <li><b>Company presentation / welcome app</b> — this app's public sibling; business card + media kit in app form</li>
+        <li><b>SAY こんにちは</b> — offline Japanese learning; no internet, no timers, no romaji, ever</li>
+        <li><b>Ice-melting game (Godot)</b> — melt ice with your gloves; a "spirit work" game about turning stored wealth into liquid wealth; things re-freeze if you stop</li>
+        <li><b>Cape Town hidden-objects game</b> — locals' places, not just tourist spots; teaching as you play; triangle language</li>
+        <li><b>Space adventure game</b> — sightseeing on spaceships, interior and exterior; you can be a spacer who lets the computer fly</li>
+        <li><b>Triangle-language dictionary app</b> — so people of colour can read in their own language, not the latinized version</li>
+        <li><b>Constitution app + preamble song</b> — most people don't know the preamble; turn it into a song that's super popular</li>
+        <li><b>History Lost About Africa app</b></li>
+        <li><b>Art portfolio site + booklet</b> — a place for artists who have little, to put their work</li>
+        <li><b>Poetry audio app</b> — my poems in text + audio, read-along</li>
+        <li><b>Z33-Space</b> &amp; <b>SVG logo generator</b> — already on GitHub</li>
+      </ul>
+    </div>
+
+    <h3>Renaming Africa</h3>
+    <div class="card">The continent's name is what they gave us, not what we called it. Research method: all 54 African countries → filter out war/conflict, gross human-rights abuses, gross environmental abuses, entrenched presidents, &lt;10 local social enterprises, no local heritage bodies → shortlist of ~7 → compare their heritage frameworks, then overseas with the same filters.</div>
+
+    <h3>Spiky Cat Creature Store</h3>
+    <div class="card"><b>The "ber-pan-hedge"</b> — jaguar × bear × hedgehog.<br>
+      Adult: jaguar body and tail, bear paws (stands upright), spines from the neck that rise, vibrate and shoot when agitated, pronounced hedgehog nose, slit pupils; fur and eye colour shift with environment. Baby: "totally doppy." 🥹<br>
+      <span class="tag">toys</span><span class="tag">pillow with the hedgehog nose</span><span class="tag">film — documentary / realistic / cartoon / anime</span><span class="tag">games</span><span class="tag">a whole world and mythology</span><br>
+      The first project framed as a store — an income strand, not heritage work.</div>
+
+    <h3>Side ideas</h3>
+    <div class="card"><b>South Africa's invisible stones</b> — no jadeite here ("Joburg jade" is garnet); showcase tough, silky, temperature-reactive local stones for durable everyday use.</div>
+  </section>
+
+  <!-- ================= INDUSTRY ================= -->
+  <section id="s-industry">
+    <h2>The Industry</h2>
+    <div class="card"><b>The definition (refined, Oct 2026)</b>
+      <div class="quote">"An emerging media research and development industry, that is project based and community biased. Using both traditional and future based forms of media communication, this industry is self mandated, to record, preserve, educate the inheritance, culture, identity and shared life experiences of the community of mankind. Its mission: to create an ecosystem of restoration, regulation and reconnection."</div></div>
+
+    <h3>Registry model</h3>
+    <div class="card">
+      <ul>
+        <li>Free to apply — a form: read, sign, fill in. Anyone can check legitimacy.</li>
+        <li>Names removed for harm; reinstated after repair. Not punitive.</li>
+        <li>UNESCO as the natural convening body (founders of heritage protection, 70+ years).</li>
+      </ul>
+    </div>
+
+    <h3>The four + two</h3>
+    <div class="card">UNESCO's four: natural, cultural, intangible cultural, mixed — <b>each extended into present (from 1830) and future (undated)</b>. Past: everything before 1830. History is our address.</div>
+
+    <h3>UNESCO vs South Africa</h3>
+    <div class="card">Side-by-side table done (kept in official-documentation order, no forced alignment). Use it when approaching the government heritage department.</div>
+
+    <h3>Five heritage lenses</h3>
+    <div class="card"><span class="tag">Sports</span><span class="tag">The land (incl. water)</span><span class="tag">The Rand</span><span class="tag">Libraries</span><span class="tag">The Constitution</span></div>
+
+    <h3>Key phrases</h3>
+    <div class="card">
+      <ul>
+        <li>"We are all pioneers." AI is an equaliser — but this AI is predictive programming, a bubble; if it can replace a creativity, it deserved to be replaced.</li>
+        <li>Most business challenges come from lack of community — no ecosystem of support. Stop treating people as faceless numbers.</li>
+        <li>Women in business: "Prepare to lead, lift as you climb." Gatekeeping and siloing harm the people organisations serve.</li>
+        <li>"I'm not a blood-and-bones reporter. I'm a community reporter."</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= MONEY ================= -->
+  <section id="s-money">
+    <h2>Money</h2>
+    <h3>Crowdfunding — the vehicle</h3>
+    <div class="card">
+      <b>$12,000</b> = 4,000 × $1 + 4,000 × £1 + 4,000 × €1 (12,000 people).<br>
+      Three currencies, three trusts, donor governance.<br>
+      Awareness first, money second. Not charity — an ecosystem of people who want community-first media to exist.<br>
+      <b>Who gets the app:</b> the donors — so they keep in touch with what we do in the small towns of the Western Cape.
+    </div>
+
+    <h3>Income ideas</h3>
+    <div class="card">
+      <ul>
+        <li><b>Transport reimbursement</b> — R100–200 per community/social event. "The first time I can see a way to make money while doing what I'm doing." (Sep 2026)</li>
+        <li><b>Spiky Cat Creature Store</b> — the first project in product/commerce terms</li>
+        <li><b>Circulating the stored wealth</b> — the drawings, the writing; "a veritable gold mine" currently in the locker</li>
+        <li><b>Books</b> — "Find Your Center, Find Your Wealth" + the fiction + the Aga book + Spacer handbook</li>
+        <li><b>WENOSA / women's programmes</b> — check eligibility (usually wants 2+ years trading, R100k turnover)</li>
+      </ul>
+    </div>
+
+    <h3>Survival numbers (as of Nov 2026)</h3>
+    <div class="card">
+      <div class="kv">
+        <div class="k">Income</div><div>R370/month SRD</div>
+        <div class="k">Train ticket</div><div>R220 → <b>R300 from Nov 2026</b> (Prasa notice)</div>
+        <div class="k">Shelter</div><div>Kalk Bay — R220/month contribution</div>
+        <div class="k">Principle</div><div>"I am not poor — I am experiencing poverty." Money is secondary; the stored creative work is the wealth, now to be circulated.</div>
+      </div>
+    </div>
+
+    <h3>Wealth philosophy</h3>
+    <div class="card"><div class="quote">"I was like the rand: I sought stability at all costs, and stored and stored." Storing without circulating is a pack-rat pattern. I am my resources. I am a success.</div></div>
+
+    <h3>Grants calendar</h3>
+    <div class="card">Overseas windows open Dec–Jan 2027: Pulitzer (journalism), RCDIJ, SASL stipend angle, film fund for VR work. sefa info session done (12 Nov 2026, 22 on Sloane). WENOSA roundtable — possible funder.</div>
+  </section>
+
+  <!-- ================= EVENTS KIT ================= -->
+  <section id="s-events">
+    <h2>Events Kit</h2>
+    <h3>How I work an event</h3>
+    <div class="card">
+      <ul>
+        <li>Community reporter: listen, take note. No interviews, no quotes. Questions only for understanding.</li>
+        <li>Note everything — catering, booths, talks — "because I'll be in that space one day, and if someone asks me, I can tell them of my experience."</li>
+        <li>No blame, no shame, no maiming. The story informs and enlightens.</li>
+        <li>Get on the database. Get the media kit. Early — ERIP's invite came 6 days late and the event was lost.</li>
+        <li>Claim transport reimbursement where offered.</li>
+        <li>Watch the pitchers for my own future stage moments.</li>
+      </ul>
+    </div>
+
+    <h3>Standard intro email</h3>
+    <div class="card"><div class="email">Good day.
+My name is Penelope Millward. I am the founder and managing director of a heritage media company, Awkward Alien Studios Pty Ltd.
+I am also affiliated with Africa Rising TV.
+
+I will be attending [EVENT] as media over the next [X] days and would like to request the official media kit, along with any additional event information (event overview, speaker details, and approved logos/images) that I can use in my coverage.
+
+Thank you.</div>
+      <div class="tag warn">No "Dear". No "hope you are well".</div>
+      <div class="tag">Signature block carries company details automatically</div>
+    </div>
+
+    <h3>Accreditation-check email</h3>
+    <div class="card"><div class="email">Subject: Media accreditation enquiry — [EVENT]
+
+Good day.
+My name is Penelope Millward, founder and managing director of Awkward Alien Studios.
+I submitted my form for media accreditation, to cover [EVENT], however I have not heard from your team as yet.
+
+Please let me know, if I have been approved for media accreditation, so that I may make alternative arrangements for my week.
+
+Thank you.</div></div>
+
+    <h3>Contacts used</h3>
+    <div class="card">
+      <div class="kv">
+        <div class="k">Energy Capital Power</div><div>shuaib@energycapitalpower.com (AEW / AMW accreditation)</div>
+        <div class="k">Hydrogen Summit</div><div>Jeanette.Madlala@dee.gov.za</div>
+        <div class="k">Press portfolio</div><div>spacer4ever21.blogspot.com (practice — proper one to come)</div>
+      </div>
+    </div>
+
+    <h3>Covered Sep–Nov 2026</h3>
+    <div class="card">
+      <span class="tag">Green Hydrogen Summit</span><span class="tag">GEC</span><span class="tag">Africa Energy Week</span><span class="tag">African Mining Week</span><span class="tag">Gabon breakfast</span><span class="tag">Christel House launch</span><span class="tag">PAP breakfast (FAME Week)</span><span class="tag">Blackness Blooming (MOCAA)</span><span class="tag">BlueInvest Africa</span><span class="tag">AWIEF</span><span class="tag">Womandla</span><span class="tag">WENOSA roundtable</span><span class="tag">Sussman / Press Club</span><span class="tag">sefa session</span><span class="tag">AIDC MTBPS</span><span class="tag">Baartman WC MTBPS</span><span class="tag">ERIP (missed — late invite)</span><span class="tag">Emerging Leaders Exchange (Tutu Foundation)</span>
+    </div>
+
+    <h3>Lessons bank</h3>
+    <div class="card">
+      <ul>
+        <li>AEW 2026: waited 1h+ for a media contact; the WhatsApp number wasn't on WhatsApp → be properly on the 2027 list.</li>
+        <li>Events too late for me past 4pm — train to catch. Breakfasts and lunches are my slots.</li>
+        <li>BlueInvest 2027 is in Angola — can't afford it. Watch from the database instead.</li>
+        <li>Check MyCiTi credits before planning a bus trip.</li>
+        <li>Delegates buying their own coffee at a 10-hour-flight event = a note for my own events: feed people.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CREATIVE ================= -->
+  <section id="s-creative">
+    <h2>Books &amp; IP</h2>
+    <h3>Books</h3>
+    <div class="card">
+      <ul>
+        <li><b>"Find Your Center, Find Your Wealth"</b> — NEW (Sep 2026). The money-as-resource teaching, so others who also can't see money as a resource can learn it. Money is secondary; wealth is the stored self, to be circulated.</li>
+        <li><b>"Time to go: Africa to Aga"</b> — flagship title</li>
+        <li><b>The Spacer's Handbook</b></li>
+        <li><b>25 ready poems</b> — phase-2 publish seeds</li>
+        <li><b>Novel draft</b></li>
+      </ul>
+    </div>
+
+    <h3>The Spacer identity</h3>
+    <div class="card">The Spacer is the through-line: the one who stepped out of the system, like Neo out of the Matrix. "We don't need to be fixed — we got out." The homeless are not the problem; the problem are the ones who still think it's okay to live like how they are living.</div>
+
+    <h3>Art</h3>
+    <div class="card">Abstract / VR artist. Drawings stored for years — "a fine line between treasure and trash," now deliberately crossed to treasure. The art portfolio site + booklet will give other artists the same door.</div>
+
+    <h3>Spiky Cat Creature Store</h3>
+    <div class="card">The ber-pan-hedge world — see Projects. First AI-assisted IP with a store plan: toys (pillow with the hedgehog nose), films (documentary / realistic / cartoon / anime), games, a whole mythology.</div>
+  </section>
+
+  <!-- ================= NOTES ================= -->
+  <section id="s-notes">
+    <h2>Private Notes</h2>
+    <p style="color:var(--dim);font-size:13.5px">Saved on this device only, inside this app. Nothing leaves the tablet.</p>
+    <div class="card">
+      <h3 style="margin-top:0">This week</h3>
+      <textarea id="n-week" placeholder="What's happening this week…"></textarea>
+      <button class="save" data-n="n-week">Save</button><span class="saved-msg">Saved ✓</span>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Project notes</h3>
+      <textarea id="n-projects" placeholder="Ideas, costs, contacts, next steps…"></textarea>
+      <button class="save" data-n="n-projects">Save</button><span class="saved-msg">Saved ✓</span>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Event notes</h3>
+      <textarea id="n-events" placeholder="Who I met, what to follow up, media kits requested…"></textarea>
+      <button class="save" data-n="n-events">Save</button><span class="saved-msg">Saved ✓</span>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Free notes</h3>
+      <textarea id="n-free" style="min-height:180px" placeholder="Anything…"></textarea>
+      <button class="save" data-n="n-free">Save</button><span class="saved-msg">Saved ✓</span>
+    </div>
+  </section>
+
+  </main>
+
+  <button class="lockbtn" id="lockNow">🔒 Lock</button>
+  <footer>AAS Private Hub · offline · no internet, no accounts, no ads · data stays on this device</footer>
+</div>
+
+<script>
+(function(){
+  var LS = window.localStorage, K = { pin:'aas_pin', tasks:'aas_tasks', notes:'aas_notes_' };
+
+  /* ---------- PIN ---------- */
+  function hash(s){ var h=5381; for(var i=0;i<s.length;i++){ h=((h<<5)+h)^s.charCodeAt(i); } return 'h'+(h>>>0).toString(36); }
+  var lockEl=document.getElementById('lock'), appEl=document.getElementById('app'),
+      pinEl=document.getElementById('pin'), errEl=document.getElementById('pinErr');
+  function show(){ lockEl.classList.add('hide'); appEl.classList.remove('hide'); }
+  function setPinMode(){ errEl.textContent=''; pinEl.value=''; pinEl.placeholder='new PIN (4-6 digits)'; }
+
+  if(!LS.getItem(K.pin)) setPinMode();
+
+  function tryPin(){
+    var v=pinEl.value.trim(), stored=LS.getItem(K.pin);
+    if(!stored){
+      if(v.length<4){ errEl.textContent='Choose at least 4 digits.'; return; }
+      LS.setItem(K.pin, hash(v)); pinEl.placeholder='••••'; show(); return;
+    }
+    if(hash(v)===stored){ errEl.textContent=''; pinEl.value=''; show(); }
+    else { errEl.textContent='Wrong PIN.'; pinEl.value=''; }
+  }
+  document.getElementById('pinGo').addEventListener('click', tryPin);
+  pinEl.addEventListener('keydown', function(e){ if(e.key==='Enter') tryPin(); });
+  document.getElementById('pinReset').addEventListener('click', function(){
+    if(confirm('Reset PIN and erase ALL private notes on this device?')){
+      var rm=[]; for(var i=0;i<LS.length;i++){ var k=LS.key(i); if(k.indexOf('aas_')===0) rm.push(k); }
+      rm.forEach(function(k){ LS.removeItem(k); }); setPinMode();
+    }
+  });
+  document.getElementById('lockNow').addEventListener('click', function(){
+    appEl.classList.add('hide'); lockEl.classList.remove('hide'); pinEl.value='';
+  });
+
+  /* ---------- NAV ---------- */
+  var nav=document.getElementById('nav');
+  nav.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.querySelectorAll('main section').forEach(function(s){s.classList.toggle('on', s.id==='s-'+b.dataset.s);});
+    window.scrollTo(0,0);
+  });
+
+  /* ---------- TASKS ---------- */
+  var tasks=JSON.parse(LS.getItem(K.tasks)||'{}');
+  document.querySelectorAll('#planTasks input[type=checkbox]').forEach(function(c){
+    var wrap=c.closest('.task');
+    function paint(){ wrap.classList.toggle('done', c.checked); }
+    c.checked=!!tasks[c.dataset.t]; paint();
+    c.addEventListener('change', function(){ tasks[c.dataset.t]=c.checked; LS.setItem(K.tasks, JSON.stringify(tasks)); paint(); });
+  });
+
+  /* ---------- NOTES ---------- */
+  document.querySelectorAll('.save').forEach(function(b){
+    var ta=document.getElementById(b.dataset.n), msg=b.nextElementSibling;
+    ta.value=LS.getItem(K.notes+b.dataset.n)||'';
+    b.addEventListener('click', function(){ LS.setItem(K.notes+b.dataset.n, ta.value);
+      msg.style.display='inline'; setTimeout(function(){msg.style.display='none';},1500); });
+  });
+
+  /* ---------- SEARCH ---------- */
+  var search=document.getElementById('search'), timer=null;
+  search.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      var q=search.value.trim().toLowerCase();
+      document.querySelectorAll('main section').forEach(function(sec){
+        if(!q){ sec.classList.remove('hide'); return; }
+        var hit=sec.textContent.toLowerCase().indexOf(q)>=0;
+        sec.classList.toggle('hide', !hit);
+        if(hit){
+          var btn=document.querySelector('nav button[data-s="'+sec.id.slice(2)+'"]');
+          if(btn && !btn.classList.contains('on') && sec.id!=='s-dash'){}
+        }
+      });
+      if(q){
+        document.querySelectorAll('mark').forEach(function(m){ m.outerHTML=m.textContent; });
+        document.querySelectorAll('main section:not(.hide) p, main section:not(.hide) li, main section:not(.hide) div, main section:not(.hide) span').forEach(function(el){
+          if(el.children.length===0 && el.textContent.toLowerCase().indexOf(q)>=0){
+            var i=el.textContent.toLowerCase().indexOf(q), orig=el.textContent;
+            el.innerHTML=orig.slice(0,i)+'<mark>'+orig.slice(i,i+q.length)+'</mark>'+orig.slice(i+q.length);
+          }
+        });
+      }
+    }, 250);
+  });
+})();
+</script>
+</body>
+</html>
