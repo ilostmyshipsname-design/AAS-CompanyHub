@@ -118,3 +118,32 @@ Combined with the September breakthrough, the 2027 posture is now:
 4. **Event strategy upgraded**: 2027 media lists secured early (AEW 2027 explicitly), government send-out databases joined, transport reimbursement claimed wherever offered.
 5. **The Spiky Cat store** as an eventual *income* stream — the first thing she has described in product/commerce terms.
 6. **"Find Your Center, Find Your Wealth"** as the book that carries her personal teaching into the world.
+
+## 10. December 2026 — the private hub app and Rooting For You
+
+### A. AAS Private Hub (app/index.html) — built and finished
+
+A single-file, offline, private company app for her tablet: dashboard, The Plan (tick-box tasks), Projects, Industry, Money, Events Kit (standard emails ready to copy), Books & IP, and Private Notes (saved on-device only). No internet needed once it's on the device; no accounts; nothing syncs anywhere.
+
+**The question gate** (no PIN, no password — she doesn't want to remember anything). Every open asks one rotating question and the answer is always her: "me", "I am…", or any kaomoji face. Her canonical answer: "i am (⁠◍⁠•⁠ᴗ⁠•⁠◍⁠)⁠❤".
+
+The seven questions, final, word for word as she wrote them:
+1. Whooosa cleva cleva awesome being, hey?!?
+2. Whoose the most awesomeness, amazing! person who ever was?!?
+3. Who redefined a industry from the ground up, identified a whole new space to explore and empower everyone, yes yes yes who was it,Mmmmmm?!?
+4. Whoose so brave brave brave, yes who, so thoughtful and clear?!?
+5. Who did that aaalll with her learning and love, yes yes yes!?!
+6. A pioneer of heritage and culture, who who who, thats right?!?
+7. Whoose going to change the heritage and culture space, yes who who who. Think who could it be?!?
+
+(A long-press on the alien on the welcome page still opens the app as a backup.)
+
+### B. Rooting For You (cheer/index.html) — prototype live
+
+Her app for people who have no support — "not everyone has support in their lives and sometimes we dont even recognise we need it." Built, plus her core UX: **faces ask how you feel, and based on the tap, a matching cheer happens** — 8 mood faces (Happy, Okay-ish, Tired, Sad, Angry, Anxious, Lonely, Don't know), each with its own set of cheers. Plus the win shelf, check-ins, share-a-cheer, confetti.
+
+**Her design insight (the next upgrade, parked by her):** "but if you are sad how will you know to press the cheer me on button" — the people who need it most may not have the will to tap anything. The plan when she says go: the app comforts first, before any tap — an avatar face that greets you on open, gives you a prize ("congradualtions you won a prize, and its a Smootch!!!"), hands out silly kind honours (gold star for existing, medal of showing up, certificate of bravery — "be silly and creative and kind"), and its whole job is that "a smile a day is good for you."
+
+### C. How her apps reach her tablet
+
+The reality learned this month: GitHub Pages links (like her other tools use) are **public to the whole world** — fine for the cheer app, which holds nothing private, but never for the private hub, which holds her money and personal details. The hub stays in the private repo until it's copied onto her tablet once — after that it works offline forever.
