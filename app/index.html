@@ -15,15 +15,12 @@
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:16px; line-height:1.5}
   #lock{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;
     align-items:center;justify-content:center;z-index:50;padding:24px;text-align:center}
-  #lock .alien{font-size:64px}
+  #lock .alien{font-size:64px;user-select:none;-webkit-user-select:none;cursor:default}
   #lock h1{font-size:22px;margin:8px 0 2px;color:var(--accent)}
   #lock p{color:var(--dim);margin:0 0 22px;font-size:14px}
-  #lock input{width:200px;padding:12px 14px;font-size:20px;text-align:center;letter-spacing:8px;
-    background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
-  #lock button{margin-top:14px;padding:12px 26px;font-size:16px;border:none;border-radius:10px;
-    background:var(--accent);color:#06231d;font-weight:700}
-  #lock .err{color:var(--danger);min-height:20px;margin-top:10px;font-size:14px}
-  #lock .reset{margin-top:26px;font-size:12px;color:var(--dim);text-decoration:underline;cursor:pointer}
+  #lock .front-info{max-width:420px}
+  #lock .fp{font-size:14px;color:var(--dim);margin:6px 0;line-height:1.6}
+  #lock .fp.dim{font-size:12px;opacity:.7;margin-top:18px}
 
   header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);
     padding:10px 14px 6px;z-index:10}
@@ -80,15 +77,18 @@
 </head>
 <body>
 
-<!-- ============ LOCK SCREEN ============ -->
+<!-- ============ FRONT DOOR (disguised welcome page) ============ -->
 <div id="lock">
-  <div class="alien">👽</div>
-  <h1>AAS Private Hub</h1>
-  <p>Awkward Alien Studios (Pty) Ltd — founder's eyes only</p>
-  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
-  <button id="pinGo">Unlock</button>
-  <div class="err" id="pinErr"></div>
-  <div class="reset" id="pinReset">Reset PIN (erases your private notes)</div>
+  <div class="alien" id="alienDoor">👽</div>
+  <h1>Awkward Alien Studios</h1>
+  <p>Rooting Spirit: Community for Communication</p>
+  <div class="front-info">
+    <p class="fp">A heritage media company — Cape Town, South Africa.<br>
+    Registered 17 December 2025.</p>
+    <p class="fp">Recording the living heritage of post-colonised communities:<br>
+    stories, audio, photography, film, VR — for the community, by the community.</p>
+    <p class="fp dim">Public app · version 1.0 · more coming soon</p>
+  </div>
 </div>
 
 <!-- ============ APP ============ -->
@@ -423,43 +423,35 @@ Thank you.</div></div>
 
   </main>
 
-  <button class="lockbtn" id="lockNow">🔒 Lock</button>
-  <footer>AAS Private Hub · offline · no internet, no accounts, no ads · data stays on this device</footer>
+  <button class="lockbtn" id="lockNow">🚪 Exit to welcome page</button>
+  <footer>AAS · offline · no internet, no accounts, no ads · data stays on this device</footer>
 </div>
 
 <script>
 (function(){
-  var LS = window.localStorage, K = { pin:'aas_pin', tasks:'aas_tasks', notes:'aas_notes_' };
+  var LS = window.localStorage, K = { tasks:'aas_tasks', notes:'aas_notes_' };
 
-  /* ---------- PIN ---------- */
-  function hash(s){ var h=5381; for(var i=0;i<s.length;i++){ h=((h<<5)+h)^s.charCodeAt(i); } return 'h'+(h>>>0).toString(36); }
+  /* ---------- FRONT DOOR: long-press the alien to enter ---------- */
   var lockEl=document.getElementById('lock'), appEl=document.getElementById('app'),
-      pinEl=document.getElementById('pin'), errEl=document.getElementById('pinErr');
+      alienDoor=document.getElementById('alienDoor'), pressTimer=null;
   function show(){ lockEl.classList.add('hide'); appEl.classList.remove('hide'); }
-  function setPinMode(){ errEl.textContent=''; pinEl.value=''; pinEl.placeholder='new PIN (4-6 digits)'; }
-
-  if(!LS.getItem(K.pin)) setPinMode();
-
-  function tryPin(){
-    var v=pinEl.value.trim(), stored=LS.getItem(K.pin);
-    if(!stored){
-      if(v.length<4){ errEl.textContent='Choose at least 4 digits.'; return; }
-      LS.setItem(K.pin, hash(v)); pinEl.placeholder='••••'; show(); return;
-    }
-    if(hash(v)===stored){ errEl.textContent=''; pinEl.value=''; show(); }
-    else { errEl.textContent='Wrong PIN.'; pinEl.value=''; }
-  }
-  document.getElementById('pinGo').addEventListener('click', tryPin);
-  pinEl.addEventListener('keydown', function(e){ if(e.key==='Enter') tryPin(); });
-  document.getElementById('pinReset').addEventListener('click', function(){
-    if(confirm('Reset PIN and erase ALL private notes on this device?')){
-      var rm=[]; for(var i=0;i<LS.length;i++){ var k=LS.key(i); if(k.indexOf('aas_')===0) rm.push(k); }
-      rm.forEach(function(k){ LS.removeItem(k); }); setPinMode();
-    }
+  function hide(){ appEl.classList.add('hide'); lockEl.classList.remove('hide'); }
+  function startPress(e){ e.preventDefault(); pressTimer=setTimeout(show, 700); }
+  function cancelPress(){ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } }
+  /* touch */
+  alienDoor.addEventListener('touchstart', startPress, {passive:false});
+  alienDoor.addEventListener('touchend', cancelPress);
+  alienDoor.addEventListener('touchmove', cancelPress);
+  /* mouse */
+  alienDoor.addEventListener('mousedown', startPress);
+  alienDoor.addEventListener('mouseup', cancelPress);
+  alienDoor.addEventListener('mouseleave', cancelPress);
+  alienDoor.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  /* keyboard fallback: press Enter when the front door is showing */
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Enter' && !lockEl.classList.contains('hide')) show();
   });
-  document.getElementById('lockNow').addEventListener('click', function(){
-    appEl.classList.add('hide'); lockEl.classList.remove('hide'); pinEl.value='';
-  });
+  document.getElementById('lockNow').addEventListener('click', hide);
 
   /* ---------- NAV ---------- */
   var nav=document.getElementById('nav');
