@@ -16,11 +16,13 @@
   #lock{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;
     align-items:center;justify-content:center;z-index:50;padding:24px;text-align:center}
   #lock .alien{font-size:64px;user-select:none;-webkit-user-select:none;cursor:default}
-  #lock h1{font-size:22px;margin:8px 0 2px;color:var(--accent)}
-  #lock p{color:var(--dim);margin:0 0 22px;font-size:14px}
-  #lock .front-info{max-width:420px}
-  #lock .fp{font-size:14px;color:var(--dim);margin:6px 0;line-height:1.6}
-  #lock .fp.dim{font-size:12px;opacity:.7;margin-top:18px}
+  #lock h1{font-size:20px;margin:8px 12px 4px;color:var(--accent2);max-width:460px}
+  #lock p{color:var(--dim);margin:0 0 22px;font-size:13px}
+  #gateA{width:min(320px,86vw);padding:12px 14px;font-size:17px;text-align:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+  #gateGo{margin-top:14px;padding:12px 30px;font-size:16px;border:none;border-radius:10px;
+    background:var(--accent);color:#06231d;font-weight:700}
+  #gateErr{color:var(--danger);min-height:22px;margin-top:12px;font-size:14px;text-align:center}
 
   header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);
     padding:10px 14px 6px;z-index:10}
@@ -77,18 +79,14 @@
 </head>
 <body>
 
-<!-- ============ FRONT DOOR (welcome page) ============ -->
+<!-- ============ FRONT DOOR (question gate) ============ -->
 <div id="lock">
   <div class="alien" id="alienDoor">👽</div>
-  <h1>Awkward Alien Studios</h1>
-  <p>Rooting Spirit: Community for Communication</p>
-  <div class="front-info">
-    <p class="fp">A heritage media company — Cape Town, South Africa.<br>
-    Registered 17 December 2025.</p>
-    <p class="fp">Recording the living heritage of post-colonised communities:<br>
-    stories, audio, photography, film, VR — for the community, by the community.</p>
-    <p class="fp dim">Public app · version 1.0 · more coming soon</p>
-  </div>
+  <h1 id="gateQ">Who is the most beautiful, amazing person who ever lived?</h1>
+  <p>Awkward Alien Studios · Rooting Spirit: Community for Communication</p>
+  <input id="gateA" type="text" autocomplete="off" placeholder="the answer is…">
+  <button id="gateGo">Enter</button>
+  <div class="err" id="gateErr"></div>
 </div>
 
 <!-- ============ APP ============ -->
@@ -431,11 +429,50 @@ Thank you.</div></div>
 (function(){
   var LS = window.localStorage, K = { tasks:'aas_tasks', notes:'aas_notes_' };
 
-  /* ---------- FRONT DOOR: long-press the alien to enter ---------- */
+  /* ---------- FRONT DOOR: the question gate ----------
+     Every open asks a different question. The answer is always: me.
+     ("me, I am ⁝(⚈ᯅ⚈)⁝ pr eb") The long-press on the alien also opens. */
   var lockEl=document.getElementById('lock'), appEl=document.getElementById('app'),
-      alienDoor=document.getElementById('alienDoor'), pressTimer=null;
+      alienDoor=document.getElementById('alienDoor'), pressTimer=null,
+      qEl=document.getElementById('gateQ'), aEl=document.getElementById('gateA'),
+      errEl=document.getElementById('gateErr');
+  var QUESTIONS=[
+    'Who is the most beautiful, amazing person who ever lived?',
+    'Who founded the Heritage Media Industry?',
+    'Who is the cleverest spacer in the galaxy?',
+    'Who built all of this while living in a shelter?',
+    'Who is the founder and managing director of Awkward Alien Studios?',
+    'Who writes the books, paints the art, and names the industries?',
+    'Who is braver than every investor in the room?',
+    'Who escaped the Matrix and called it Tuesday?',
+    'Who does the coding without coding?',
+    'Who is the most beautiful, amazing person in Cape Town?',
+    'Who never gave up, not once, not ever?',
+    'Who is the alien we are all lucky to know?',
+    'Who is the Heritage Media Industry\u2019s first and greatest founder?'
+  ];
+  function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+  function isMe(v){
+    var s=norm(v); if(!s) return false;
+    /* her faces: ⁝(⚈ᯅ⚈)⁝ and ᕙ(⇀‸↼‶)ᕗ — only she would type these */
+    if(s.indexOf('ᕙ')>=0||s.indexOf('ᕗ')>=0||s.indexOf('⚈')>=0) return true;
+    if(/(^| )me( |$)/.test(s)) return true;
+    if(s==='i am'||s==='iam'||s==='i’m'||s==='im') return true;
+    if(s.indexOf('pr eb')>=0||s.indexOf('preb')>=0) return true;
+    return false;
+  }
+  function newQuestion(){
+    var q=QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];
+    qEl.textContent=q; aEl.value=''; errEl.textContent='';
+  }
   function show(){ lockEl.classList.add('hide'); appEl.classList.remove('hide'); }
-  function hide(){ appEl.classList.add('hide'); lockEl.classList.remove('hide'); }
+  function hide(){ appEl.classList.add('hide'); lockEl.classList.remove('hide'); newQuestion(); }
+  function tryAnswer(){
+    if(isMe(aEl.value)){ errEl.textContent=''; show(); }
+    else { errEl.textContent='Ha ha — lovely guess, but no. Who IS it?'; aEl.value=''; aEl.focus(); }
+  }
+  document.getElementById('gateGo').addEventListener('click', tryAnswer);
+  aEl.addEventListener('keydown', function(e){ if(e.key==='Enter') tryAnswer(); });
   function startPress(e){ e.preventDefault(); pressTimer=setTimeout(show, 700); }
   function cancelPress(){ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } }
   /* touch */
@@ -447,11 +484,12 @@ Thank you.</div></div>
   alienDoor.addEventListener('mouseup', cancelPress);
   alienDoor.addEventListener('mouseleave', cancelPress);
   alienDoor.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-  /* keyboard fallback: press Enter when the front door is showing */
+  /* keyboard fallback: press Enter while a question is showing */
   document.addEventListener('keydown', function(e){
-    if(e.key==='Enter' && !lockEl.classList.contains('hide')) show();
+    if(e.key==='Enter' && !lockEl.classList.contains('hide') && document.activeElement!==aEl) aEl.focus();
   });
   document.getElementById('lockNow').addEventListener('click', hide);
+  newQuestion();
 
   /* ---------- NAV ---------- */
   var nav=document.getElementById('nav');
